@@ -1,0 +1,127 @@
+kind: vendor
+id: Snapmaker
+name: Snapmaker
+version: 0.2.0
+features:
+  printer:
+    multi_extruder:
+      default: true
+  tool:
+    nozzle_diameter:
+      default: 0.4
+      user_editable: false
+    nozzle_high_flow:
+      default: false
+      user_editable: false
+    nozzle_hardened:
+      default: false
+      user_editable: false
+  presets:
+    material:
+      generic:
+        default: false
+printer_families:
+  - label: "U1"
+    base_model: U1
+    printer_configs_order:
+      - u1
+---
+kind: printer
+technology: FFF
+name: Snapmaker U1
+id: U1
+model:
+  base_model: U1
+  model: U1
+tool_count: 4
+visual:
+  bed_model: u1_bed.stl
+  bed_texture: u1.svg
+  thumbnail: U1_thumbnail.png
+---
+kind: tool
+technology: FFF
+id: '0.4SS'
+name: '0.4 Stainless'
+features:
+  nozzle_diameter:
+    default: 0.4
+  nozzle_high_flow:
+    default: false
+  nozzle_hardened:
+    default: false
+---
+kind: tool
+technology: FFF
+id: '0.4'
+name: '0.4 Hardened'
+features:
+  nozzle_diameter:
+    default: 0.4
+  nozzle_high_flow:
+    default: false
+  nozzle_hardened:
+    default: true
+---
+kind: tool
+technology: FFF
+id: '0.4HF'
+name: '0.4 High Flow'
+features:
+  nozzle_diameter:
+    default: 0.4
+  nozzle_high_flow:
+    default: true
+  nozzle_hardened:
+    default: false
+---
+kind: tool
+technology: FFF
+id: '0.2'
+name: '0.2 Hardened'
+features:
+  nozzle_diameter:
+    default: 0.2
+  nozzle_high_flow:
+    default: false
+  nozzle_hardened:
+    default: true
+---
+kind: tool
+technology: FFF
+id: '0.6'
+name: '0.6 Hardened'
+features:
+  nozzle_diameter:
+    default: 0.6
+  nozzle_high_flow:
+    default: false
+  nozzle_hardened:
+    default: true
+---
+kind: tool
+technology: FFF
+id: '0.8'
+name: '0.8 Hardened'
+features:
+  nozzle_diameter:
+    default: 0.8
+  nozzle_high_flow:
+    default: false
+  nozzle_hardened:
+    default: true
+---
+kind: sheet
+id: pei_textured
+name: Textured PEI
+type: pei_textured
+---
+kind: printer_config
+id: u1
+name: Snapmaker U1
+printer: U1
+legacy_printer_model: [U1]
+tool_count: 4
+tools:
+- tool: '0.4SS'
+sheet: pei_textured

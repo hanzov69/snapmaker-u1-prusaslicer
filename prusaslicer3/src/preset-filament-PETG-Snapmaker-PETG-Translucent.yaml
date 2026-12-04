@@ -1,0 +1,71 @@
+kind: filament
+name: Snapmaker PETG Translucent
+id: Snapmaker PETG Translucent
+features:
+  $.type: PETG
+  generic: false
+condition: printer.base_model == "U1"
+values:
+  fan_always_on: 1
+  filament_colour: ''
+  start_filament_gcode: ; Filament gcode
+  end_filament_gcode: ; Filament-specific end gcode
+  filament_type: PETG
+  filament_vendor: Snapmaker
+  filament_density: 1.25
+  filament_cost: 24.99
+  filament_diameter: 1.75
+  extrusion_multiplier: 0.97
+  filament_max_volumetric_speed: 10
+  temperature: 250
+  first_layer_temperature: 250
+  bed_temperature: 80
+  first_layer_bed_temperature: 80
+  min_fan_speed: 10
+  max_fan_speed: 30
+  bridge_fan_speed: 90
+  disable_fan_first_layers: 3
+  full_fan_speed_layer: 0
+  fan_below_layer_time: 30
+  slowdown_below_layer_time: 8
+  min_print_speed: 10
+  cooling: 1
+  filament_soluble: 0
+  filament_minimal_purge_on_wipe_tower: 15
+  pressure_advance: enabled
+  pressure_advance_value: 0.04
+  filament_abrasive: 0
+variants:
+- condition: tool.nozzle_diameter == 0.2
+  id: KsWyFxWg/d3lBrZMu8QCwQ
+  values:
+    filament_cost: 25
+    extrusion_multiplier: 0.98
+    filament_max_volumetric_speed: 1
+    temperature: 245
+    min_fan_speed: 20
+    max_fan_speed: 40
+    pressure_advance: disabled
+- condition: tool.nozzle_diameter == 0.6
+  id: stjY9K08saHX42u5cy6o1w
+  values:
+    filament_cost: 25
+    extrusion_multiplier: 0.98
+    filament_max_volumetric_speed: 16
+    temperature: 245
+    min_fan_speed: 20
+    max_fan_speed: 60
+    pressure_advance: disabled
+- condition: tool.nozzle_diameter == 0.8
+  id: VzNGl45Qsm7oVlllzYIRdg
+  values:
+    filament_cost: 25
+    filament_max_volumetric_speed: 16
+    temperature: 245
+    min_fan_speed: 20
+    max_fan_speed: 60
+    pressure_advance: disabled
+- condition: tool.nozzle_diameter == 0.4 and tool.nozzle_high_flow
+  id: cATlkA/vTBYAqhHkZtVscA
+  values:
+    pressure_advance_value: 0.038

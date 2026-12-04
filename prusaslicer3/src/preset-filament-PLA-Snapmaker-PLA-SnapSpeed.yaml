@@ -1,0 +1,63 @@
+kind: filament
+name: Snapmaker PLA SnapSpeed
+id: Snapmaker PLA SnapSpeed
+features:
+  $.type: PLA
+  generic: false
+condition: printer.base_model == "U1"
+values:
+  fan_always_on: 1
+  filament_colour: ''
+  start_filament_gcode: ; Filament gcode
+  end_filament_gcode: ; Filament-specific end gcode
+  filament_type: PLA
+  filament_vendor: Snapmaker
+  filament_density: 1.24
+  filament_cost: 20
+  filament_diameter: 1.75
+  extrusion_multiplier: 0.966
+  filament_max_volumetric_speed: 20
+  temperature: 220
+  first_layer_temperature: 220
+  bed_temperature: 65
+  first_layer_bed_temperature: 65
+  min_fan_speed: 100
+  max_fan_speed: 100
+  bridge_fan_speed: 100
+  disable_fan_first_layers: 1
+  full_fan_speed_layer: 0
+  fan_below_layer_time: 100
+  slowdown_below_layer_time: 4
+  min_print_speed: 20
+  cooling: 1
+  filament_soluble: 0
+  filament_minimal_purge_on_wipe_tower: 15
+  pressure_advance: disabled
+  filament_abrasive: 0
+variants:
+- condition: tool.nozzle_diameter == 0.2
+  id: E77yQ9pe/HTR7liYGo3gHg
+  values:
+    filament_density: 1.26
+    filament_cost: 24.99
+    extrusion_multiplier: 1.01
+    filament_max_volumetric_speed: 2
+- condition: tool.nozzle_diameter == 0.6
+  id: IkhQHD+oWArWRBQ+nR98tQ
+  values:
+    filament_density: 1.26
+    filament_cost: 24.99
+    extrusion_multiplier: 0.97
+- condition: tool.nozzle_diameter == 0.8
+  id: J9ST3mSeE/Ohxn7g33oXLw
+  values:
+    filament_density: 1.26
+    filament_cost: 24.99
+    extrusion_multiplier: 0.98
+    temperature: 215
+- condition: tool.nozzle_diameter == 0.4 and tool.nozzle_high_flow
+  id: X6YjotMQrB9SepttAyhJRg
+  values:
+    filament_max_volumetric_speed: 40
+    pressure_advance: enabled
+    pressure_advance_value: 0.024

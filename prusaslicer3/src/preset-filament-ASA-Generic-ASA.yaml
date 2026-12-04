@@ -1,0 +1,36 @@
+kind: filament
+name: Generic ASA
+id: Generic ASA
+features:
+  $.type: ASA
+  generic: true
+condition: printer.base_model == "U1"
+values:
+  fan_always_on: 1
+  filament_colour: ''
+  start_filament_gcode: ; Filament gcode
+  end_filament_gcode: ; Filament-specific end gcode
+  filament_type: ASA
+  filament_vendor: Generic
+  filament_density: 1.04
+  filament_cost: 20
+  filament_diameter: 1.75
+  extrusion_multiplier: 0.95
+  filament_max_volumetric_speed: 12
+  temperature: 260
+  first_layer_temperature: 260
+  bed_temperature: 90
+  first_layer_bed_temperature: 90
+  min_fan_speed: 10
+  max_fan_speed: 80
+  bridge_fan_speed: 80
+  disable_fan_first_layers: 3
+  full_fan_speed_layer: 0
+  fan_below_layer_time: 35
+  slowdown_below_layer_time: 3
+  min_print_speed: 20
+  cooling: 1
+  filament_soluble: 0
+  filament_minimal_purge_on_wipe_tower: 15
+  pressure_advance: disabled
+  filament_abrasive: 0

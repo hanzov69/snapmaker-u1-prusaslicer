@@ -1,0 +1,692 @@
+kind: print
+id: '*common U1*'
+values:
+  default_material: Generic PLA
+variants:
+- condition: printer.model == "U1"
+  id: RIjhnNwzwvg5wojvQuSY+A
+  values:
+    retract_layer_change: 1
+    retract_length_toolchange: 10
+    retract_lift_above: 0
+    retract_lift_below: 269
+    retract_restart_extra: 0
+    retract_restart_extra_toolchange: 0
+    travel_ramping_lift: 1
+    travel_slope: 3
+    travel_max_lift: 0.4
+    retract_lift: 0.4
+    wipe: 1
+    retract_before_wipe: '0%'
+    retract_speed: 30
+    deretract_speed: 30
+  variants:
+  - condition: tool.nozzle_diameter == 0.2
+    id: A/pExTHvI9hTmjgekZ8RvA
+    values:
+      retract_length: 0.4
+      retract_before_travel: 1
+      max_layer_height: 0.14
+      min_layer_height: 0.04
+  - condition: tool.nozzle_diameter == 0.4
+    id: 4csnab/i8rJjckXtUjHogQ
+    values:
+      retract_length: 1.5
+      retract_before_travel: 1
+      max_layer_height: 0.32
+      min_layer_height: 0.08
+  - condition: tool.nozzle_diameter == 0.6
+    id: nVojtRHY+yijfjMV6oLT/Q
+    values:
+      retract_length: 1.4
+      retract_before_travel: 3
+      max_layer_height: 0.42
+      min_layer_height: 0.12
+  - condition: tool.nozzle_diameter == 0.8
+    id: 0yUqspz3L2aLAL7xZjyrKg
+    values:
+      retract_length: 1.5
+      retract_before_travel: 1
+      max_layer_height: 0.56
+      min_layer_height: 0.16
+---
+id: VCuoioYJ0myCCu6sG87CTA
+kind: print
+inherits:
+- '*common U1*'
+variants:
+- condition: printer.model == "U1"
+  id: 2oLdl1hRVfX1sbwIq6b2oA
+  values:
+    bridge_flow_ratio: 1
+    brim_separation: 0.1
+    dont_support_bridges: 0
+    enable_dynamic_overhang_speeds: 1
+    first_layer_acceleration_over_raft: 0
+    first_layer_speed_over_raft: 30
+    gap_fill_enabled: 1
+    infill_anchor: 2.5
+    infill_anchor_max: 12
+    infill_every_layers: 1
+    max_volumetric_extrusion_rate_slope_negative: 0
+    max_volumetric_extrusion_rate_slope_positive: 0
+    max_volumetric_speed: 0
+    min_bead_width: '85%'
+    min_feature_size: '25%'
+    overhangs: 1
+    raft_contact_distance: 0.15
+    raft_expansion: 1.5
+    raft_first_layer_density: '90%'
+    raft_first_layer_expansion: 3
+    seam_position: aligned
+    over_bridge_speed: '50%'
+    support_material: enforcers_only
+    support_material_angle: 0
+    support_material_buildplate_only: 0
+    support_material_closing_radius: 2
+    support_material_enforce_layers: 0
+    support_material_extruder: 0
+    support_material_interface_contact_loops: 0
+    support_material_interface_extruder: 0
+    support_material_interface_pattern: auto
+    support_material_pattern: rectilinear
+    support_material_style: organic
+    support_material_synchronize_layers: 0
+    support_material_with_sheath: 0
+    support_tree_angle: 45
+    support_tree_angle_slow: 25
+    support_tree_branch_diameter: 2
+    support_tree_branch_diameter_angle: 5
+    support_tree_branch_diameter_double_wall: 8
+    support_tree_branch_distance: 1
+    support_tree_tip_diameter: 0.8
+    support_tree_top_rate: '30%'
+    thick_bridges: 0
+    travel_speed_z: 12
+    wipe_tower_extra_flow: '100%'
+    arc_fitting: disabled
+    external_perimeters_first: 0
+    extra_perimeters: 0
+    gcode_comments: 0
+    gcode_label_objects: firmware
+    infill_extruder: 1
+    infill_first: 0
+    ironing: 0
+    min_skirt_length: 4
+    perimeter_extruder: 1
+    solid_infill_extruder: 1
+    single_extruder_multi_material_priming: 0
+    slice_closing_radius: 0.049
+    solid_infill_every_layers: 0
+    output_filename_format: '{input_filename_base}_{layer_height}mm_{printing_filament_types}_{printer_model}_{print_time}.gcode'
+    layer_height: 0.2
+    first_layer_height: 0.25
+    perimeters: 2
+    top_solid_layers: 5
+    bottom_solid_layers: 3
+    top_solid_min_thickness: 1
+    bottom_solid_min_thickness: 0
+    fill_density: '15%'
+    fill_angle: 45
+    infill_overlap: '15%'
+    extrusion_width: 0.42
+    first_layer_extrusion_width: 0.5
+    perimeter_extrusion_width: 0.45
+    external_perimeter_extrusion_width: 0.42
+    infill_extrusion_width: 0.45
+    solid_infill_extrusion_width: 0.42
+    top_infill_extrusion_width: 0.42
+    support_material_extrusion_width: 0.42
+    perimeter_speed: 300
+    external_perimeter_speed: 200
+    infill_speed: 270
+    solid_infill_speed: 250
+    top_solid_infill_speed: 200
+    gap_fill_speed: 250
+    support_material_speed: 150
+    support_material_interface_speed: 80
+    bridge_speed: 50
+    travel_speed: 500
+    first_layer_speed: 50
+    default_acceleration: 10000
+    external_perimeter_acceleration: 5000
+    top_solid_infill_acceleration: 2000
+    first_layer_acceleration: 500
+    elefant_foot_compensation: 0.15
+    skirts: 0
+    skirt_distance: 2
+    skirt_height: 1
+    support_material_threshold: 30
+    support_material_contact_distance: 0.2
+    support_material_bottom_contact_distance: 0.2
+    support_material_xy_spacing: 0.35
+    support_material_interface_layers: 2
+    support_material_bottom_interface_layers: 2
+    support_material_interface_spacing: 0.5
+    support_material_spacing: 2.5
+    gcode_resolution: 0.012
+    wipe_tower: 1
+    wipe_tower_width: 30
+    wipe_tower_brim_width: 5
+    wipe_tower_cone_angle: 15
+    wipe_tower_extra_spacing: '120%'
+    ooze_prevention: 1
+    standby_temperature_delta: -150
+    thin_walls: 0
+    spiral_vase: 0
+    raft_layers: 0
+    interface_shells: 0
+    avoid_crossing_perimeters: 0
+    only_retract_when_crossing_perimeters: 1
+    solid_infill_below_area: 15
+    perimeter_generator: classic
+    fill_pattern: grid
+    top_fill_pattern: monotoniclines
+    bottom_fill_pattern: monotonic
+    overhang_speed_0: 10
+    overhang_speed_1: 30
+    overhang_speed_2: 50
+    overhang_speed_3: 200
+    first_layer_solid_infill_speed: 105
+    infill_acceleration: 10000
+    solid_infill_acceleration: 10000
+    travel_acceleration: 10000
+    bridge_acceleration: 10000
+    perimeter_acceleration: 10000
+    small_perimeter_speed: 200
+    max_print_speed: 500
+    brim_width: 0
+    top_one_perimeter_type: topmost
+  variants:
+  - condition: tool.nozzle_diameter == 0.2
+    id: VQTM+JsZTffyiIBV6VhW4A
+    variants:
+    - name: '0.08mm High Quality @U1 0.2'
+      id: GTlL35PrzWjAQyzR/e6riQ
+      values:
+        layer_height: 0.08
+        first_layer_height: 0.1
+        perimeters: 4
+        top_solid_layers: 7
+        bottom_solid_layers: 5
+        top_solid_min_thickness: 0.8
+        extrusion_width: 0.22
+        first_layer_extrusion_width: 0.25
+        perimeter_extrusion_width: 0.22
+        external_perimeter_extrusion_width: 0.22
+        infill_extrusion_width: 0.22
+        solid_infill_extrusion_width: 0.22
+        top_infill_extrusion_width: 0.22
+        support_material_extrusion_width: 0.22
+        perimeter_speed: 150
+        external_perimeter_speed: 60
+        infill_speed: 100
+        solid_infill_speed: 150
+        top_solid_infill_speed: 150
+        gap_fill_speed: 50
+        first_layer_speed: 30
+        default_acceleration: 4000
+        external_perimeter_acceleration: 2000
+        support_material_contact_distance: 0.08
+        support_material_bottom_contact_distance: 0.08
+        fill_pattern: gyroid
+        overhang_speed_3: 60
+        first_layer_solid_infill_speed: 60
+        infill_acceleration: 4000
+        solid_infill_acceleration: 4000
+        travel_acceleration: 4000
+        bridge_acceleration: 4000
+        perimeter_acceleration: 4000
+        small_perimeter_speed: 60
+    - name: '0.10mm High Quality @U1 0.2'
+      id: uiefc28rHCJIS3heb44j0Q
+      values:
+        layer_height: 0.1
+        first_layer_height: 0.12
+        perimeters: 4
+        top_solid_layers: 7
+        bottom_solid_layers: 5
+        top_solid_min_thickness: 0.8
+        extrusion_width: 0.22
+        first_layer_extrusion_width: 0.25
+        perimeter_extrusion_width: 0.22
+        external_perimeter_extrusion_width: 0.22
+        infill_extrusion_width: 0.22
+        solid_infill_extrusion_width: 0.22
+        top_infill_extrusion_width: 0.22
+        support_material_extrusion_width: 0.22
+        perimeter_speed: 150
+        external_perimeter_speed: 60
+        infill_speed: 100
+        solid_infill_speed: 150
+        top_solid_infill_speed: 150
+        gap_fill_speed: 50
+        first_layer_speed: 40
+        default_acceleration: 4000
+        external_perimeter_acceleration: 2000
+        support_material_contact_distance: 0.1
+        support_material_bottom_contact_distance: 0.1
+        wipe_tower_width: 28
+        fill_pattern: gyroid
+        overhang_speed_3: 60
+        first_layer_solid_infill_speed: 70
+        infill_acceleration: 4000
+        solid_infill_acceleration: 4000
+        travel_acceleration: 4000
+        bridge_acceleration: 4000
+        perimeter_acceleration: 4000
+        small_perimeter_speed: 60
+    - name: '0.12mm Standard @U1 0.2'
+      id: aCfgSHQKXVIc6OdzqxViUA
+      values:
+        layer_height: 0.12
+        first_layer_height: 0.14
+        perimeters: 4
+        top_solid_layers: 7
+        bottom_solid_layers: 5
+        top_solid_min_thickness: 0.8
+        extrusion_width: 0.22
+        first_layer_extrusion_width: 0.25
+        perimeter_extrusion_width: 0.22
+        external_perimeter_extrusion_width: 0.22
+        infill_extrusion_width: 0.22
+        solid_infill_extrusion_width: 0.22
+        top_infill_extrusion_width: 0.22
+        support_material_extrusion_width: 0.22
+        perimeter_speed: 150
+        external_perimeter_speed: 120
+        infill_speed: 100
+        solid_infill_speed: 150
+        top_solid_infill_speed: 150
+        gap_fill_speed: 50
+        first_layer_speed: 40
+        support_material_contact_distance: 0.12
+        support_material_bottom_contact_distance: 0.12
+        wipe_tower_width: 28
+        fill_pattern: gyroid
+        overhang_speed_3: 120
+        first_layer_solid_infill_speed: 70
+        small_perimeter_speed: 120
+  - condition: tool.nozzle_diameter == 0.4
+    id: vEBn+om4SW9Qht2zK0rfsw
+    variants:
+    - name: '0.08mm Standard @U1 0.4'
+      id: mY++6mx0DscbgIVOHSLRww
+      values:
+        layer_height: 0.08
+        first_layer_height: 0.2
+        top_solid_layers: 9
+        bottom_solid_layers: 7
+        top_solid_min_thickness: 0.8
+        perimeter_speed: 120
+        external_perimeter_speed: 90
+        infill_speed: 200
+        solid_infill_speed: 150
+        top_solid_infill_speed: 90
+        gap_fill_speed: 150
+        default_acceleration: 4000
+        external_perimeter_acceleration: 2000
+        support_material_threshold: 15
+        support_material_contact_distance: 0.08
+        support_material_bottom_contact_distance: 0.08
+        fill_pattern: gyroid
+        overhang_speed_1: 10
+        overhang_speed_2: 30
+        overhang_speed_3: 60
+        infill_acceleration: 4000
+        solid_infill_acceleration: 4000
+        travel_acceleration: 4000
+        bridge_acceleration: 4000
+        perimeter_acceleration: 4000
+        small_perimeter_speed: 90
+    - name: '0.10mm Color Mixing @U1 0.4'
+      id: 5O6ECOOX9MGM10Lgxg1evA
+      values:
+        layer_height: 0.1
+        first_layer_height: 0.1
+        bottom_solid_layers: 5
+        top_solid_min_thickness: 0.6
+        perimeter_speed: 150
+        external_perimeter_speed: 60
+        infill_speed: 180
+        solid_infill_speed: 180
+        top_solid_infill_speed: 150
+        gap_fill_speed: 230
+        default_acceleration: 4000
+        external_perimeter_acceleration: 2000
+        perimeter_acceleration: 4000
+        support_material_threshold: 25
+        support_material_contact_distance: 0.12
+        support_material_bottom_contact_distance: 0.12
+        fill_pattern: gyroid
+        overhang_speed_1: 10
+        overhang_speed_2: 30
+        overhang_speed_3: 60
+        infill_acceleration: 4000
+        solid_infill_acceleration: 4000
+        travel_acceleration: 4000
+        bridge_acceleration: 4000
+        small_perimeter_speed: 60
+    - name: '0.12mm Standard @U1 0.4'
+      id: Y91ibL3ygWG1UR0+jSgnDw
+      values:
+        layer_height: 0.12
+        first_layer_height: 0.2
+        bottom_solid_layers: 5
+        top_solid_min_thickness: 0.6
+        perimeter_speed: 150
+        external_perimeter_speed: 60
+        infill_speed: 180
+        solid_infill_speed: 180
+        top_solid_infill_speed: 150
+        gap_fill_speed: 230
+        default_acceleration: 4000
+        external_perimeter_acceleration: 2000
+        support_material_threshold: 25
+        support_material_contact_distance: 0.12
+        support_material_bottom_contact_distance: 0.12
+        fill_pattern: gyroid
+        overhang_speed_1: 10
+        overhang_speed_2: 30
+        overhang_speed_3: 60
+        infill_acceleration: 4000
+        solid_infill_acceleration: 4000
+        travel_acceleration: 4000
+        bridge_acceleration: 4000
+        perimeter_acceleration: 4000
+        small_perimeter_speed: 60
+    - name: '0.16mm Standard @U1 0.4'
+      id: 4RV+PMtT1PqP0OYnufptYA
+      values:
+        layer_height: 0.16
+        first_layer_height: 0.2
+        top_solid_layers: 6
+        bottom_solid_layers: 4
+        support_material_contact_distance: 0.16
+        support_material_bottom_contact_distance: 0.16
+        fill_pattern: gyroid
+        overhang_speed_1: 10
+        overhang_speed_2: 30
+        overhang_speed_3: 60
+    - name: '0.20mm High Quality @U1 0.4'
+      id: s2/XinGutsEmYs59o+1o1Q
+      values:
+        bridge_flow_ratio: 0.8
+        perimeter_speed: 150
+        external_perimeter_speed: 60
+        infill_speed: 200
+        solid_infill_speed: 200
+        top_solid_infill_speed: 150
+        default_acceleration: 4000
+        external_perimeter_acceleration: 2000
+        perimeter_acceleration: 4000
+        overhang_speed_1: 10
+        overhang_speed_2: 30
+        overhang_speed_3: 60
+        infill_acceleration: 4000
+        solid_infill_acceleration: 4000
+        travel_acceleration: 4000
+        bridge_acceleration: 4000
+        small_perimeter_speed: 60
+    - name: '0.20mm Standard @U1 0.4'
+      id: xBBBpJoFCWbHatWJe4LOvw
+      values:
+        layer_height: 0.2
+      variants:
+      - condition: tool.nozzle_high_flow
+        id: mCr1vIlLIXVy1R3/PL3xRg
+        values:
+          perimeter_speed: 600
+          external_perimeter_speed: 500
+          infill_speed: 600
+          solid_infill_speed: 600
+          overhang_speed_3: 500
+          small_perimeter_speed: 500
+          max_print_speed: 600
+    - name: '0.24mm Standard @U1 0.4'
+      id: UK9NGPZ3Amfrq9ScBUvwmA
+      values:
+        layer_height: 0.24
+        first_layer_height: 0.2
+        top_solid_layers: 4
+        top_infill_extrusion_width: 0.45
+        perimeter_speed: 230
+        infill_speed: 230
+        solid_infill_speed: 230
+        gap_fill_speed: 230
+        support_material_threshold: 35
+    - name: '0.28mm Standard @U1 0.4'
+      id: g1/pdn34X1V/euinwqJJqg
+      values:
+        layer_height: 0.28
+        first_layer_height: 0.2
+        top_solid_layers: 4
+        top_infill_extrusion_width: 0.45
+        perimeter_speed: 200
+        infill_speed: 200
+        solid_infill_speed: 200
+        gap_fill_speed: 200
+        support_material_threshold: 40
+  - condition: tool.nozzle_diameter == 0.6
+    id: PVwlGJz3s36tDuvFsUlwrw
+    variants:
+    - name: '0.18mm Standard @U1 0.6'
+      id: pCVMPTSbN//t8D/uLxFQ5g
+      values:
+        support_tree_tip_diameter: 0.82
+        layer_height: 0.18
+        first_layer_height: 0.24
+        top_solid_layers: 3
+        top_solid_min_thickness: 0.8
+        extrusion_width: 0.62
+        first_layer_extrusion_width: 0.62
+        perimeter_extrusion_width: 0.62
+        external_perimeter_extrusion_width: 0.62
+        infill_extrusion_width: 0.62
+        solid_infill_extrusion_width: 0.62
+        top_infill_extrusion_width: 0.62
+        support_material_extrusion_width: 0.62
+        perimeter_speed: 150
+        external_perimeter_speed: 120
+        infill_speed: 100
+        solid_infill_speed: 150
+        top_solid_infill_speed: 150
+        gap_fill_speed: 50
+        bridge_speed: 30
+        first_layer_speed: 35
+        support_material_contact_distance: 0.18
+        support_material_bottom_contact_distance: 0.18
+        fill_pattern: gyroid
+        overhang_speed_1: 15
+        overhang_speed_3: 120
+        first_layer_solid_infill_speed: 55
+        small_perimeter_speed: 120
+    - name: '0.24mm Standard @U1 0.6'
+      id: huQwjnwJCagrrTyIUBeaZQ
+      values:
+        support_tree_tip_diameter: 0.82
+        layer_height: 0.24
+        first_layer_height: 0.3
+        top_solid_layers: 3
+        top_solid_min_thickness: 0.8
+        extrusion_width: 0.62
+        first_layer_extrusion_width: 0.62
+        perimeter_extrusion_width: 0.62
+        external_perimeter_extrusion_width: 0.62
+        infill_extrusion_width: 0.62
+        solid_infill_extrusion_width: 0.62
+        top_infill_extrusion_width: 0.62
+        support_material_extrusion_width: 0.62
+        perimeter_speed: 150
+        external_perimeter_speed: 120
+        infill_speed: 150
+        solid_infill_speed: 150
+        top_solid_infill_speed: 150
+        gap_fill_speed: 50
+        bridge_speed: 30
+        first_layer_speed: 35
+        support_material_threshold: 35
+        overhang_speed_1: 15
+        overhang_speed_3: 120
+        first_layer_solid_infill_speed: 55
+        small_perimeter_speed: 120
+    - name: '0.30mm Standard @U1 0.6'
+      id: lbQ5mk3eeR3pswef9pAcnA
+      values:
+        support_tree_tip_diameter: 0.82
+        layer_height: 0.3
+        first_layer_height: 0.3
+        top_solid_layers: 3
+        top_solid_min_thickness: 0.8
+        extrusion_width: 0.62
+        first_layer_extrusion_width: 0.62
+        perimeter_extrusion_width: 0.62
+        external_perimeter_extrusion_width: 0.62
+        infill_extrusion_width: 0.62
+        solid_infill_extrusion_width: 0.62
+        top_infill_extrusion_width: 0.62
+        support_material_extrusion_width: 0.62
+        perimeter_speed: 150
+        external_perimeter_speed: 120
+        infill_speed: 100
+        solid_infill_speed: 150
+        top_solid_infill_speed: 150
+        gap_fill_speed: 50
+        bridge_speed: 30
+        first_layer_speed: 35
+        support_material_threshold: 35
+        overhang_speed_1: 15
+        overhang_speed_3: 120
+        first_layer_solid_infill_speed: 55
+        small_perimeter_speed: 120
+  - condition: tool.nozzle_diameter == 0.8
+    id: bFUHNqsVgzoHll6Urtf95w
+    variants:
+    - name: '0.24mm Standard @U1 0.8'
+      id: fFN5nvWDQ86foe8QUgPzUw
+      values:
+        support_tree_tip_diameter: 1.02
+        layer_height: 0.24
+        first_layer_height: 0.32
+        top_solid_layers: 3
+        top_solid_min_thickness: 0.8
+        extrusion_width: 0.82
+        first_layer_extrusion_width: 0.82
+        perimeter_extrusion_width: 0.82
+        external_perimeter_extrusion_width: 0.82
+        infill_extrusion_width: 0.82
+        solid_infill_extrusion_width: 0.82
+        top_infill_extrusion_width: 0.82
+        support_material_extrusion_width: 0.82
+        perimeter_speed: 150
+        external_perimeter_speed: 120
+        infill_speed: 100
+        solid_infill_speed: 150
+        top_solid_infill_speed: 150
+        gap_fill_speed: 50
+        bridge_speed: 30
+        first_layer_speed: 35
+        top_fill_pattern: monotonic
+        overhang_speed_0: 5
+        overhang_speed_1: 25
+        overhang_speed_3: 120
+        first_layer_solid_infill_speed: 55
+        small_perimeter_speed: 120
+    - name: '0.32mm Standard @U1 0.8'
+      id: kT9/fkdLi+vSMOLF51mUJQ
+      values:
+        bridge_flow_ratio: 0.7
+        support_tree_tip_diameter: 1.02
+        layer_height: 0.32
+        first_layer_height: 0.4
+        top_solid_layers: 3
+        top_solid_min_thickness: 0.8
+        extrusion_width: 0.82
+        first_layer_extrusion_width: 0.82
+        perimeter_extrusion_width: 0.82
+        external_perimeter_extrusion_width: 0.82
+        infill_extrusion_width: 0.82
+        solid_infill_extrusion_width: 0.82
+        top_infill_extrusion_width: 0.82
+        support_material_extrusion_width: 0.82
+        perimeter_speed: 150
+        external_perimeter_speed: 120
+        infill_speed: 100
+        solid_infill_speed: 150
+        top_solid_infill_speed: 150
+        gap_fill_speed: 50
+        bridge_speed: 30
+        first_layer_speed: 35
+        support_material_threshold: 35
+        top_fill_pattern: monotonic
+        overhang_speed_0: 5
+        overhang_speed_1: 25
+        overhang_speed_3: 120
+        first_layer_solid_infill_speed: 55
+        small_perimeter_speed: 120
+    - name: '0.40mm Standard @U1 0.8'
+      id: V+B7mJqdtamGa3yIsxXYyQ
+      values:
+        bridge_flow_ratio: 0.8
+        support_tree_tip_diameter: 1.02
+        layer_height: 0.4
+        first_layer_height: 0.4
+        top_solid_layers: 3
+        top_solid_min_thickness: 0.8
+        extrusion_width: 0.82
+        first_layer_extrusion_width: 0.82
+        perimeter_extrusion_width: 0.82
+        external_perimeter_extrusion_width: 0.82
+        infill_extrusion_width: 0.82
+        solid_infill_extrusion_width: 0.82
+        top_infill_extrusion_width: 0.82
+        support_material_extrusion_width: 0.82
+        perimeter_speed: 150
+        external_perimeter_speed: 120
+        infill_speed: 100
+        solid_infill_speed: 150
+        top_solid_infill_speed: 150
+        gap_fill_speed: 50
+        bridge_speed: 30
+        first_layer_speed: 35
+        support_material_threshold: 40
+        top_fill_pattern: monotonic
+        overhang_speed_0: 5
+        overhang_speed_1: 25
+        overhang_speed_3: 120
+        first_layer_solid_infill_speed: 55
+        small_perimeter_speed: 120
+    - name: '0.40mm Strength @U1 0.8'
+      id: E5C9fBlZBrlwny5VGH1Lpw
+      values:
+        bridge_flow_ratio: 0.8
+        support_tree_tip_diameter: 1.02
+        layer_height: 0.4
+        first_layer_height: 0.4
+        perimeters: 6
+        bottom_solid_layers: 5
+        top_solid_min_thickness: 0.8
+        fill_density: '30%'
+        extrusion_width: 0.82
+        first_layer_extrusion_width: 0.82
+        perimeter_extrusion_width: 0.82
+        external_perimeter_extrusion_width: 0.82
+        infill_extrusion_width: 0.82
+        solid_infill_extrusion_width: 0.82
+        top_infill_extrusion_width: 0.82
+        support_material_extrusion_width: 0.82
+        perimeter_speed: 100
+        external_perimeter_speed: 80
+        infill_speed: 100
+        solid_infill_speed: 150
+        top_solid_infill_speed: 150
+        gap_fill_speed: 50
+        bridge_speed: 30
+        first_layer_speed: 35
+        support_material_threshold: 40
+        top_fill_pattern: monotonic
+        overhang_speed_0: 5
+        overhang_speed_1: 25
+        overhang_speed_3: 80
+        first_layer_solid_infill_speed: 55
+        small_perimeter_speed: 80

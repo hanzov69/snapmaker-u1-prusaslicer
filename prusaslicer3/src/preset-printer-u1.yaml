@@ -1,0 +1,212 @@
+id: '*default_print_U1*'
+kind: printer
+variants:
+- condition: tool.nozzle_diameter == 0.2
+  id: RX83UFlVdFJi2cgIsDw4TQ
+  values:
+    default_print: '0.10mm Standard @U1 0.2'
+- condition: tool.nozzle_diameter == 0.4
+  id: Ao3ef0G0qMM2LQBYByTu9Q
+  values:
+    default_print: '0.20mm Standard @U1 0.4'
+- condition: tool.nozzle_diameter == 0.6
+  id: C2gQ4l3X6UipMOc6TdZRcA
+  values:
+    default_print: '0.30mm Standard @U1 0.6'
+- condition: tool.nozzle_diameter == 0.8
+  id: rWgZsjlDQXiwNagUGw7gcQ
+  values:
+    default_print: '0.40mm Standard @U1 0.8'
+---
+id: Vz0X99WBrINdGw4Yj/Q+lg
+kind: printer
+inherits:
+- '*default_print_U1*'
+variants:
+- condition: printer.model == "U1"
+  name: Snapmaker U1
+  id: e4S+iT8ZBEAaHo/NOBkujA
+  values:
+    bed_shape: ['0.5x1', '270.5x1', '270.5x271', '0.5x271']
+    max_print_height: 270
+    printer_technology: FFF
+    gcode_flavor: klipper
+    binary_gcode: 0
+    machine_limits_usage: time_estimate_only
+    machine_max_acceleration_e: [5000, 5000]
+    machine_max_acceleration_extruding: [20000, 20000]
+    machine_max_acceleration_retracting: [5000, 5000]
+    machine_max_acceleration_travel: [20000, 20000]
+    machine_max_acceleration_x: [20000, 20000]
+    machine_max_acceleration_y: [20000, 20000]
+    machine_max_acceleration_z: [500, 200]
+    machine_max_feedrate_e: [30, 25]
+    machine_max_feedrate_x: [500, 200]
+    machine_max_feedrate_y: [500, 200]
+    machine_max_feedrate_z: [20, 12]
+    machine_max_jerk_e: [2.5, 2.5]
+    machine_max_jerk_x: [9, 9]
+    machine_max_jerk_y: [9, 9]
+    machine_max_jerk_z: [3, 0.4]
+    machine_min_extruding_rate: [0, 0]
+    machine_min_travel_rate: [0, 0]
+    remaining_times: 0
+    silent_mode: 0
+    single_extruder_multi_material: 0
+    thumbnails: ['48x48/PNG', '300x300/PNG']
+    use_firmware_retraction: 0
+    use_relative_e_distances: 1
+    use_volumetric_e: 0
+    variable_layer_height: 1
+    z_offset: 0
+    color_change_gcode: M600
+    pause_print_gcode: M600
+    start_gcode: |
+      PRINT_START
+      DEFECT_DETECTION_START
+      SET_PRINT_STATS_INFO TOTAL_LAYER={total_layer_count} CURRENT_LAYER=0
+      TIMELAPSE_START
+      M140 S{first_layer_bed_temperature[initial_extruder]}
+      M104 T{initial_extruder} S140
+      M204 S10000
+      ; chamber: kept warm for the filaments that need it, cooled for the others
+      {if filament_type[initial_extruder] == "ABS" or filament_type[initial_extruder] == "ASA" or filament_type[initial_extruder] == "PA" or filament_type[initial_extruder] == "PA-CF" or filament_type[initial_extruder] == "PA-GF" or filament_type[initial_extruder] == "PC" or filament_type[initial_extruder] == "PPA" or filament_type[initial_extruder] == "PPS"}
+      SET_PURIFIER_MODE MODE=3 DESIRE_TEMP=45 FAN_SPEED=0.6 DELAY_OFF=600
+      {else}
+      SET_PURIFIER_MODE MODE=1 DESIRE_TEMP=45 ALARM_TEMP=51 FAN_SPEED=0.6 DELAY_OFF=0
+      {endif}
+      G28 X Y
+      DEFECT_DETECT_NOODLE_FIRST
+      ; bed check
+      T{initial_extruder}
+      G90
+      DEFECT_DETECTION_DETECT_BED
+      ; tool pick-up check
+      SM_PRINT_CHECK_SWITCH_EXTRUDER
+
+      ; auto feed and flow calibration
+      SM_PRINT_EXTRUDER_PREHEAT EXTRUDER=1 TEMP=140
+      SM_PRINT_AUTO_FEED EXTRUDER=0
+      SM_PRINT_FLOW_CALIBRATE EXTRUDER=0
+      SM_PRINT_EXTRUDER_PREHEAT EXTRUDER=2 TEMP=140
+      SM_PRINT_AUTO_FEED EXTRUDER=1
+      SM_PRINT_FLOW_CALIBRATE EXTRUDER=1
+      SM_PRINT_EXTRUDER_PREHEAT EXTRUDER=3 TEMP=140
+      SM_PRINT_AUTO_FEED EXTRUDER=2
+      SM_PRINT_FLOW_CALIBRATE EXTRUDER=2
+      SM_PRINT_AUTO_FEED EXTRUDER=3
+      SM_PRINT_FLOW_CALIBRATE EXTRUDER=3
+      M104 S0 T0 A0
+      M104 S0 T1 A0
+      M104 S0 T2 A0
+      M104 S0 T3 A0
+
+      ; pre-extrude
+      M104 T{initial_extruder} S{temperature[initial_extruder]}
+      T{initial_extruder}
+      M109 T{initial_extruder} S{temperature[initial_extruder]}
+      SM_PRINT_PREEXTRUDE_FILAMENT INDEX={initial_extruder}
+      G1 E-2 F1200
+      M104 T{initial_extruder} S{temperature[initial_extruder] - 60}
+
+      ; rough homing
+      T{initial_extruder}
+      M106 S255
+      M106 P2 S0
+      MOVE_TO_DISCARD_FILAMENT_POSITION
+      M109 T{initial_extruder} S{temperature[initial_extruder] - 60}
+      ROUGHLY_CLEAN_NOZZLE_WITH_DISCARD
+      M109 T{initial_extruder} S{temperature[initial_extruder] - (temperature[initial_extruder] < 265 ? 90 : 100)}
+      ROUGHLY_CLEAN_NOZZLE_WITH_DISCARD
+      MOVE_TO_XY_IDLE_POSITION_EXTRUDER
+      M107
+      G28 Z I140 J140
+
+      ; detect the plate
+      M107
+      DETECT_BED_PLATE
+
+      ; clean the nozzle
+      M106 S255
+      G90
+      G0 Z5 F10000
+      MOVE_TO_DISCARD_FILAMENT_POSITION
+      M109 S{temperature[initial_extruder] - 60}
+      ROUGHLY_CLEAN_NOZZLE
+      MOVE_TO_XY_IDLE_POSITION_EXTRUDER
+      FINELY_CLEAN_NOZZLE_STAGE_1
+      M104 T{initial_extruder} S{temperature[initial_extruder] - (temperature[initial_extruder] < 265 ? 90 : 100)}
+      G0 Z5 F10000
+      MOVE_TO_DISCARD_FILAMENT_POSITION
+      ROUGHLY_CLEAN_NOZZLE
+      MOVE_TO_XY_IDLE_POSITION_EXTRUDER
+      FINELY_CLEAN_NOZZLE_STAGE_2
+
+      ; fine homing
+      M106 S255
+      M109 T{initial_extruder} S{temperature[initial_extruder] - (temperature[initial_extruder] < 265 ? 90 : 100)}
+      M190 S{first_layer_bed_temperature[initial_extruder]}
+      M107 P2
+      G90
+      G0 Z5 F10000
+      WAIT_CHAMBER_TEMP TIMEOUT=180
+      M107
+      G28 Z
+
+      ; bed mesh
+      M107
+      BED_MESH_CALIBRATE PROBE_COUNT=11,11
+
+      ; intro line
+      G90
+      G1 Z1.5
+      G0 X85 Y1 Z2 F18000
+      M109 S{first_layer_temperature[initial_extruder]}
+      G1 Z0.2
+      M83
+      G1 X185 E15 F360
+      G1 Z1.5
+
+      G90
+      M106 S0
+    end_gcode: |
+      {if complete_objects}
+      G91
+      G1 X2 Y2 Z1 F24000
+      G90
+      G1 Z{(max_layer_z < ((max_print_height - z_offset) - 2) ? z_offset + min(((max_layer_z - z_offset) + 2), max_print_height) : max_print_height)} F600
+      {endif}
+      PRINT_END
+      TIMELAPSE_STOP
+    toolchange_gcode: |
+      ; Change Tool[previous_extruder] -> Tool[next_extruder] (layer [layer_num])
+      {if complete_objects}
+      G90
+      G1 Z{(max_layer_z < ((max_print_height - z_offset) - 2) ? z_offset + min(((max_layer_z - z_offset) + 2), max_print_height) : max_print_height)} F600
+      {else}
+      G91
+      G1 Z1.5 F600
+      G90
+      {endif}
+      G1 F{min(travel_speed, 350.0) * 60}
+      {if not (layer_num < 0 and next_extruder == initial_tool)}
+      M109 S{(layer_num == 0 ? first_layer_temperature[next_extruder] : temperature[next_extruder])} T{next_extruder}
+      {endif}
+      M400
+      T{next_extruder}
+      {if filament_type[next_extruder] == "PVA"}SET_VELOCITY_LIMIT ACCEL=3000{endif}
+      {if previous_extruder != next_extruder and initial_tool != next_extruder}SM_PRINT_PREEXTRUDE_FILAMENT INDEX={next_extruder}{endif}
+      G90
+    before_layer_gcode: |
+      ;BEFORE_LAYER_CHANGE
+      ;[layer_z]
+      G92 E0
+      TIMELAPSE_TAKE_FRAME
+      DEFECT_DETECTION_DETECT
+    layer_gcode: |
+      ;AFTER_LAYER_CHANGE
+      ;[layer_z]
+      SET_PRINT_STATS_INFO TOTAL_LAYER={total_layer_count} CURRENT_LAYER={layer_num+1}
+      {if layer_num == 1 and (filament_type[initial_extruder] == "PLA" or filament_type[initial_extruder] == "PLA-CF" or filament_type[initial_extruder] == "TPU")}M106 P2 S178 ; side fan for the filaments Snapmaker cools with it{endif}
+    extruder_offset: ['0x0']
+    filament_change_time: 5

@@ -1,0 +1,53 @@
+kind: filament
+name: Generic PETG
+id: Generic PETG
+features:
+  $.type: PETG
+  generic: true
+condition: printer.base_model == "U1"
+values:
+  fan_always_on: 1
+  filament_colour: ''
+  start_filament_gcode: ; Filament gcode
+  end_filament_gcode: ; Filament-specific end gcode
+  filament_type: PETG
+  filament_vendor: Generic
+  filament_density: 1.25
+  filament_cost: 24.99
+  filament_diameter: 1.75
+  extrusion_multiplier: 0.95
+  filament_max_volumetric_speed: 12
+  temperature: 255
+  first_layer_temperature: 255
+  bed_temperature: 80
+  first_layer_bed_temperature: 80
+  min_fan_speed: 40
+  max_fan_speed: 90
+  bridge_fan_speed: 90
+  disable_fan_first_layers: 3
+  full_fan_speed_layer: 0
+  fan_below_layer_time: 30
+  slowdown_below_layer_time: 12
+  min_print_speed: 20
+  cooling: 1
+  filament_soluble: 0
+  filament_minimal_purge_on_wipe_tower: 15
+  pressure_advance: disabled
+  filament_abrasive: 0
+variants:
+- condition: tool.nozzle_diameter == 0.2
+  id: Cifkx4Egy/TTSFxQ7IuY/w
+  values:
+    filament_density: 1.27
+    filament_cost: 30
+    filament_max_volumetric_speed: 1
+- condition: tool.nozzle_diameter == 0.6
+  id: 0kDTRuWnX0YsOXASFuurkw
+  values:
+    filament_density: 1.27
+    filament_cost: 30
+- condition: tool.nozzle_diameter == 0.8
+  id: 4ZaR113wL8+lqsdKgo0qvQ
+  values:
+    filament_density: 1.27
+    filament_cost: 30

@@ -1,0 +1,6 @@
+kind: tool_print
+id: common U1
+variants:
+- condition: printer.model == "U1"
+  name: no tool
+  id: bGqHM/mWVOQp2YaAKcwT7A
