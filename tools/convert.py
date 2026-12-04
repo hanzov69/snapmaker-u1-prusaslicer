@@ -24,7 +24,7 @@ import shutil
 import sys
 import zipfile
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 MIN_SLICER = "3.0.0-alpha14"
 VENDOR = "Snapmaker"
 SOURCE_ID = "snapmaker-u1-community"
@@ -40,8 +40,8 @@ NOZZLES = ["0.2", "0.4", "0.6", "0.8"]
 # separately. The first is what a new printer has.
 TOOLS = [
     # id, name, diameter, high flow, hardened
-    ("0.4SS", "0.4 Stainless", "0.4", False, False),
-    ("0.4", "0.4 Hardened", "0.4", False, True),
+    ("0.4", "0.4 Stainless", "0.4", False, False),
+    ("0.4H", "0.4 Hardened", "0.4", False, True),
     ("0.4HF", "0.4 High Flow", "0.4", True, False),
     ("0.2", "0.2 Hardened", "0.2", False, True),
     ("0.6", "0.6 Hardened", "0.6", False, True),

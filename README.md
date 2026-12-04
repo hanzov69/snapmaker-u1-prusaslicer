@@ -48,7 +48,8 @@ layer, as Snapmaker's filament profiles ask. It looks at the first filament of t
 **Pressure advance.** A filament sends a pressure advance only where Snapmaker's profile switches it on.
 For the others the printer keeps the value its own flow calibration found.
 
-**Stainless and hardened 0.4 mm nozzles** use the same settings. A filament with carbon or glass fibre is
+**Stainless and hardened 0.4 mm nozzles** use the same settings. Stainless is the one the presets start with,
+because it is what a new printer has, and a printer cannot tell which of the two is fitted. A filament with carbon or glass fibre is
 marked as abrasive. Do not print it with the stainless nozzle.
 
 **High flow.** The 0.4 mm high-flow nozzle uses the faster values Snapmaker ships: the speeds of

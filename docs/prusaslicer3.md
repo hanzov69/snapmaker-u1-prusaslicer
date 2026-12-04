@@ -18,7 +18,7 @@ macOS:
 ```sh
 # the PrusaSlicer 3 app; an alpha is named like PrusaSlicer-3.0.0-alpha15.app
 PS="/Applications/PrusaSlicer-3.0.0-alpha15.app/Contents/MacOS/PrusaSlicer"
-"$PS" --preset-update-add-local ~/Documents/snapmaker-u1-prusaslicer3-0.2.0.zip
+"$PS" --preset-update-add-local ~/Documents/snapmaker-u1-prusaslicer3-0.2.1.zip
 "$PS" --preset-update
 ```
 
@@ -48,6 +48,8 @@ Download the new zip and run the two commands again with the new file name.
 PrusaSlicer 3 matches a printer of a Prusa Connect server to a preset by the `model` and `base_model` the
 server reports. These presets answer to `U1` for both.
 
+- PrusaSlicer reads the nozzle of each toolhead from the server: its size, whether it is a high-flow one and
+  whether it is hardened. A 0.4 mm nozzle is read as stainless unless the server says it is hardened.
 - With these presets installed and a server that reports `U1`, the printer is matched and the warning icon
   in the Printers sidebar goes away.
 - Without them, PrusaSlicer says the server "did not provide the printer model". That text is also shown

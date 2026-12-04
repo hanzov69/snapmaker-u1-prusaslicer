@@ -1,7 +1,7 @@
 kind: vendor
 id: Snapmaker
 name: Snapmaker
-version: 0.2.0
+version: 0.2.1
 features:
   printer:
     multi_extruder:
@@ -41,7 +41,7 @@ visual:
 ---
 kind: tool
 technology: FFF
-id: '0.4SS'
+id: '0.4'
 name: '0.4 Stainless'
 features:
   nozzle_diameter:
@@ -53,7 +53,7 @@ features:
 ---
 kind: tool
 technology: FFF
-id: '0.4'
+id: '0.4H'
 name: '0.4 Hardened'
 features:
   nozzle_diameter:
@@ -123,5 +123,5 @@ printer: U1
 legacy_printer_model: [U1]
 tool_count: 4
 tools:
-- tool: '0.4SS'
+- tool: '0.4'
 sheet: pei_textured
