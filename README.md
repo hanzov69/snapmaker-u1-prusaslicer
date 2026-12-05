@@ -23,6 +23,9 @@ A filament is offered only for the nozzle sizes Snapmaker has a profile for. The
 
 ## Install
 
+Installing the presets is two steps in PrusaSlicer 3: add the presets, then add a U1 to your printers.
+The second step is easy to miss.
+
 - [PrusaSlicer 3](docs/prusaslicer3.md)
 - [PrusaSlicer 2](docs/prusaslicer2.md)
 
